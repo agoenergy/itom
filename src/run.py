@@ -59,14 +59,9 @@ args = parser.parse_args()
 ###############################################################################
 # CONFIG
 
-# Generate path to root of repo
-print(os.getcwd())
-if os.getcwd().endswith('itom'):
-    repo_path = os.path.abspath(os.getcwd())
-elif os.getcwd().endswith('itom/src'):
-    repo_path = os.path.abspath(os.pardir)
-else:
-    print('Config path could not be defined. Check your working directory.')
+# Path to the root of the repository (the folder above src/), whatever the working directory
+# and the name of the repository folder
+repo_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Generate path to configs folder
 config_path = os.path.join(repo_path, 'configs')
 

@@ -34,6 +34,11 @@ Test versions before a larger release are tagged `vX.Y.Z-rc1`, `-rc2`, ... and m
    - In `CHANGELOG.md`, add the section `## [X.Y.Z] - YYYY-MM-DD` with Results change, Added, Changed,
      Fixed and Documentation, and the link to the release at the bottom.
 4. **Checks.**
+   - ITOM tests, incl. the toy scenario against its baseline (needs a full Gurobi licence for the tinyomo
+     run): `python -m pytest`
+   - Compare a run of each reference scenario with its baseline recorded with the previous release:
+     `python tools/regression_baseline.py compare SCENARIO`. If results change on purpose, record the toy
+     baseline again (`tests/data/toy/baseline.json`) and describe the change in the Results change section.
    - tinyomo tests (in the tinyomo repository): `python -m unittest discover -s tests`
    - Sparse enumeration test (needs a scenario's CSV input in `input/`):
      `python -m unittest tests.test_sparse_enumeration`
