@@ -191,3 +191,8 @@ cython_debug/
 
 # Claude Code session log
 CLAUDE.md
+
+# Run logs
+nohup.out
+nohup*.out
+*.out
