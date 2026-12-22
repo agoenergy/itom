@@ -54,6 +54,26 @@ def test_tinyomo_run_matches_baseline(baseline):
     assert compare(summarise_run(output_path, scenario), baseline) == (True, [])
 
 
+def test_tinyomo_lp_gives_baseline_objective(baseline):
+    """The LP file of tinyomo, solved with HiGHS, has the baseline objective."""
+    highspy = pytest.importorskip("highspy")
+
+    scenario = "toy_test_tinyomo_lp"
+    prepare_toy(scenario)
+    run_itom(scenario, scope="prepare_input")
+    run_itom(scenario, scope="build_lp")  # needs no Gurobi licence
+
+    highs = highspy.Highs()
+    highs.setOptionValue("output_flag", False)
+    lp_path = REPO_PATH / "output" / scenario / "problem.lp"
+    # HiGHS warns about variables listed twice in a row; it adds their coefficients
+    assert highs.readModel(str(lp_path)) != highspy.HighsStatus.kError
+    highs.run()
+    assert highs.getModelStatus() == highspy.HighsModelStatus.kOptimal
+    objective = highs.getInfo().objective_function_value
+    assert objective == pytest.approx(baseline["objective"], rel=1e-6)
+
+
 def test_pyomo_model_gives_baseline_objective(baseline):
     """The Pyomo formulation gives the same optimum as the tinyomo baseline."""
     pytest.importorskip("highspy")

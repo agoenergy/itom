@@ -24,6 +24,8 @@ Changes that alter model results are listed under **Results change** in each ver
 - `environment.yaml`: conda environment to run and test ITOM.
 - `pixi.toml` and `pixi.lock`: environments with fixed package versions and short commands for the main steps, e.g.
   `pixi run model SCENARIO` (see README). Installing with pip or conda works as before.
+- GitHub Actions run the tests on every pull request and push to `main`. The LP file of tinyomo is also tested with HiGHS,
+  so that the default framework is checked without a Gurobi licence.
 
 ### Changed
 
