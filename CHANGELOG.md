@@ -22,6 +22,8 @@ Changes that alter model results are listed under **Results change** in each ver
 - Tests with pytest (`python -m pytest`): the toy scenario is run with tinyomo and Gurobi through the whole workflow
   and with the Pyomo model and HiGHS, and both are compared with the recorded baseline.
 - `environment.yaml`: conda environment to run and test ITOM.
+- `pixi.toml` and `pixi.lock`: environments with fixed package versions and short commands for the main steps, e.g.
+  `pixi run model SCENARIO` (see README). Installing with pip or conda works as before.
 
 ### Changed
 
