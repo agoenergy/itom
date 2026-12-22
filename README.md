@@ -73,8 +73,6 @@ python -m pytest
 ```
 
 The test of the default workflow (tinyomo and Gurobi) needs a full Gurobi licence and is skipped without one.
-GitHub runs the tests on every pull request and every push to `main`, without a Gurobi licence: there, the model is solved
-with HiGHS.
 `python tools/toy_scenario.py demo` writes the toy scenario to `input/demo/`, so that you can run it with
 `python src/run.py -s demo`.
 
