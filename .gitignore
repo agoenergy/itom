@@ -9,6 +9,9 @@ configs/*
 !configs/default_config.yaml
 !configs/default_var_units.csv
 
+# Regression baselines of your scenarios (may contain results of confidential data)
+baselines/
+
 # Mac OS hidden folder
 .DS_Store
 

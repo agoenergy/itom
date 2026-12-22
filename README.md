@@ -42,6 +42,36 @@ ITOM releases are numbered following [Semantic Versioning](https://semver.org/),
 The changes in each release, including changes of model results, are listed in [CHANGELOG.md](CHANGELOG.md).
 Each model run records the ITOM version in `output/<scenario>/run_info.yaml`.
 
+# Tests and regression baselines
+The tests run a small toy scenario ([tests/data/toy/](tests/data/toy/), a made-up steel system) through the whole
+workflow and compare the results with a recorded baseline. Install the environment and run them from the repo's folder:
+
+```bash
+mamba env create -f environment.yaml && mamba activate itom
+python -m pytest
+```
+
+The test of the default workflow (tinyomo and Gurobi) needs a full Gurobi licence and is skipped without one.
+`python tools/toy_scenario.py demo` writes the toy scenario to `input/demo/`, so that you can run it with
+`python src/run.py -s demo`.
+
+Before changing the code, record a baseline of your own scenarios with the current version, then compare each run of
+the changed code with it:
+
+```bash
+python src/run.py -s SCENARIO                          # with the code version you trust
+python tools/regression_baseline.py record SCENARIO    # writes baselines/SCENARIO.json
+# ... change the code ...
+python src/run.py -s SCENARIO
+python tools/regression_baseline.py compare SCENARIO   # exit code 1 if the objective changed
+```
+
+A baseline holds the objective and the key results by year (capacity, new capacity and activity per technology,
+emissions, discounted costs per region). Each solve first deletes the scenario's old result files
+(`output/<scenario>/<scenario>_*.csv`), and `record` and `compare` stop with an error if a run left no results, so that
+old results are never compared by mistake. `baselines/` is ignored by git, so that results of scenarios with
+confidential data stay on your computer.
+
 # Contributions
 If you'd like to contribute, the [issues page](https://github.com/wupperinst/itom/issues) lists possible extensions and improvements.
 If you wish to contribute your own, just create a fork and open a PR!

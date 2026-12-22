@@ -59,14 +59,9 @@ args = parser.parse_args()
 ###############################################################################
 # CONFIG
 
-# Generate path to root of repo
-print(os.getcwd())
-if os.getcwd().endswith('itom'):
-    repo_path = os.path.abspath(os.getcwd())
-elif os.getcwd().endswith('itom/src'):
-    repo_path = os.path.abspath(os.pardir)
-else:
-    print('Config path could not be defined. Check your working directory.')
+# Path to the root of the repository (the folder above src/), whatever the working directory
+# and the name of the repository folder
+repo_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Generate path to configs folder
 config_path = os.path.join(repo_path, 'configs')
 
@@ -103,6 +98,15 @@ output_path = os.path.join(repo_path, 'output', config['model_run_code'])
 # Record the ITOM version (and git commit, if available) that produced this run's files
 print('ITOM version ' + __version__)
 write_run_info(output_path, repo_path, args.scope, config)
+
+# Delete the result files of an earlier run before a new solve: post-processing fails if they are still
+# there, and if this run fails they could be mistaken for its results.
+if args.scope in ['all', 'solve_lp', 'build_and_solve_lp']:
+    old_results = list(pathlib.Path(output_path).glob(glob.escape(config['model_run_code']) + '_*.csv'))
+    for old_result in old_results:
+        old_result.unlink()
+    if old_results:
+        print('Deleted ' + str(len(old_results)) + ' result files of an earlier run.')
 
 # The model run needs to know if TransportCostInterReg is indexed by product. In the scopes 'all' and
 # 'prepare_input' this is determined after the input csv files are built (see below), in all other

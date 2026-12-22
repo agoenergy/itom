@@ -1,0 +1,18 @@
+# Conda environment to run, develop and test ITOM:
+#
+#   mamba env create -f environment.yaml
+#   mamba activate itom
+#   python -m pytest
+#
+# The packages that run the model are listed in requirements.txt.
+name: itom
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
+      - pytest>=8,<9 # tests
+      - highspy>=1.7,<2 # LP solver for the tests that do not need Gurobi
+      - openpyxl>=3.1,<4 # writes the toy scenario's Excel input (tools/toy_scenario.py)

@@ -10,6 +10,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Changes that alter model results are listed under **Results change** in each version.
 
+## [Unreleased]
+
+### Added
+
+- Toy scenario `tests/data/toy/`: a small made-up steel system (2 regions, 3 sites, 2 transport hubs, 3 periods)
+  that uses the transport hub, retrofit and impurity features, a pipeline and a CO2 price, and solves in seconds.
+  `tools/toy_scenario.py` writes it as Excel input file, e.g. to run a demo.
+- `tools/regression_baseline.py` records the objective and key results of a run as baseline
+  (`baselines/<scenario>.json`) and compares later runs with it.
+- Tests with pytest (`python -m pytest`): the toy scenario is run with tinyomo and Gurobi through the whole workflow
+  and with the Pyomo model and HiGHS, and both are compared with the recorded baseline.
+- `environment.yaml`: conda environment to run and test ITOM.
+
+### Changed
+
+- `run.py` finds the repository folder from its own location, so it runs from any working directory and in a
+  repository folder with any name (before, the working directory had to end with `itom` or `itom/src`).
+- `run.py` deletes the result files of an earlier run (`output/<scenario>/<scenario>_*.csv`) before it solves the
+  scenario again. Copy results you want to keep to another folder first.
+
+### Fixed
+
+- Running a scenario again no longer stops with a `KeyError` in post-processing when the output folder holds the
+  results of an earlier run.
+
 ## [1.0.0] - 2026-12-17
 
 First numbered release. It contains everything on `main` up to commit 40f08ba plus the changes below.
