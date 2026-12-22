@@ -47,6 +47,20 @@ To run only one step, add `-c`: `pixi run model SCENARIO -c prepare_input` conve
 `demo` and `model` need a full Gurobi licence. `gurobipy` is pinned to 13.0.3 in `pixi.toml`, as a licence for Gurobi 13 does not
 work with Gurobi 14.
 
+## Steel model as submodule
+The input data and tools of the European steel model are in a separate, private repository, `itom-steel-io`. With access to it,
+add it as a submodule (`git submodule add https://github.com/agoenergy/itom-steel-io.git itom-steel-io`), or run
+`git submodule update --init` if it is already part of your clone. Then run these from the ITOM folder:
+
+| Command | What it does |
+|---|---|
+| `pixi run steel-ui` | Create and edit scenarios, create their model input and look at the results in the browser |
+| `pixi run steel-input -c config/scenarios/SCENARIO.yaml` | Create the model input without the app (path inside `itom-steel-io/`) |
+| `pixi run model SCENARIO` | Solve the scenario |
+
+The input goes to `input/SCENARIO/` and the app reads `output/SCENARIO/`, so nothing needs to be copied. Both folders are ignored by git.
+Do not commit them: the steel data are confidential. The guide is in `itom-steel-io/docs/itom-submodule.md`.
+
  <!-- stop parsing here on readthedocs -->
 
 # Applications

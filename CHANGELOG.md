@@ -24,6 +24,8 @@ Changes that alter model results are listed under **Results change** in each ver
 - `environment.yaml`: conda environment to run and test ITOM.
 - `pixi.toml` and `pixi.lock`: environments with fixed package versions and short commands for the main steps, e.g.
   `pixi run model SCENARIO` (see README). Installing with pip or conda works as before.
+- pixi tasks `steel-ui` and `steel-input` for the steel model in the optional, private submodule `itom-steel-io`
+  (see README). ITOM itself does not need the submodule.
 
 ### Changed
 
