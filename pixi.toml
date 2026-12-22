@@ -35,12 +35,10 @@ gurobipy = "==13.0.3"  # must not be newer than the Gurobi version of your licen
 xlrd = "==1.2.0"
 
 [tasks]
-demo = { cmd = "python tools/toy_scenario.py demo && python src/run.py -s demo", description = "Write and solve the toy scenario" }
-model = { cmd = "python -u src/run.py -s", description = "Run a scenario from the Excel input to the results: pixi run model SCENARIO" }
-prepare = { cmd = "python -u src/run.py -c prepare_input -s", description = "Only convert and check the Excel input: pixi run prepare SCENARIO" }
-solve = { cmd = "python -u src/run.py -c build_and_solve_lp -s", description = "Build and solve from the prepared csv input: pixi run solve SCENARIO" }
-record = { cmd = "python tools/regression_baseline.py record", description = "Save the results of a run as baseline: pixi run record SCENARIO" }
-compare = { cmd = "python tools/regression_baseline.py compare", description = "Compare a run with its baseline: pixi run compare SCENARIO" }
+demo = { cmd = "python tools/toy_scenario.py demo && python src/run.py -s demo", description = "Try ITOM with a small example" }
+model = { cmd = "python -u src/run.py -s", description = "Run your scenario" }
+record = { cmd = "python tools/regression_baseline.py record", description = "Save the results as reference" }
+compare = { cmd = "python tools/regression_baseline.py compare", description = "Check the results against the reference" }
 
 # ------------------------------------ Tests ------------------------------------
 [feature.test.dependencies]
@@ -50,7 +48,7 @@ pytest = "==8.4.2"
 highspy = "==1.16.1"  # LP solver for the tests that do not need Gurobi
 
 [feature.test.tasks]
-test = { cmd = "python -m pytest", description = "Run the tests" }
+test = { cmd = "python -m pytest", description = "Check that the code works" }
 
 # --------------------------------- Environments --------------------------------
 [environments]

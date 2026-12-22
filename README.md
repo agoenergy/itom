@@ -35,16 +35,16 @@ With pixi, run these from the repo's folder (`pixi task list` shows them too):
 
 | Command | What it does |
 |---|---|
-| `pixi run demo` | Writes the toy scenario and solves it |
-| `pixi run model SCENARIO` | Runs a scenario from the Excel input to the results |
-| `pixi run prepare SCENARIO` | Only converts the Excel input to csv files and checks it |
-| `pixi run solve SCENARIO` | Builds and solves the model from the prepared csv files |
-| `pixi run record SCENARIO` | Saves the results of the last run as baseline |
-| `pixi run compare SCENARIO` | Compares the last run with the baseline |
-| `pixi run test` | Runs the tests |
+| `pixi run demo` | Try ITOM with a small example |
+| `pixi run model SCENARIO` | Run your scenario |
+| `pixi run record SCENARIO` | Save the results as reference |
+| `pixi run compare SCENARIO` | Check the results against the reference |
+| `pixi run test` | Check that the code works |
 
-Further arguments go to the command, e.g. `pixi run compare SCENARIO --strict`. All tasks that solve the model with the default
-config need a full Gurobi licence. `gurobipy` is pinned to 13.0.3 in `pixi.toml`, as a licence for Gurobi 13 does not
+To run only one step, add `-c`: `pixi run model SCENARIO -c prepare_input` converts and checks the Excel input,
+`-c build_and_solve_lp` solves the model from the converted input.
+
+`demo` and `model` need a full Gurobi licence. `gurobipy` is pinned to 13.0.3 in `pixi.toml`, as a licence for Gurobi 13 does not
 work with Gurobi 14.
 
  <!-- stop parsing here on readthedocs -->
