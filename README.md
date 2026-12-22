@@ -23,8 +23,29 @@ Repository: https://github.com/OSeMOSYS/OSeMOSYS
 
 # Installation
  - Download a [release](https://github.com/wupperinst/itom/releases) (recommended for reproducible model runs) or `git clone` this repository.
- - Install the requirements in a [python virtual environment](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/).
- - Run `python3 src/run.py -s SCENARIO_NAME` from the repo's folder after you have prepared input data in the required format.
+ - Either install [pixi](https://pixi.sh) (Linux, macOS, or WSL on Windows), which installs everything else on first use, and run
+   the commands [below](#commands),
+ - or install the requirements in a [python virtual environment](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/)
+   and run `python3 src/run.py -s SCENARIO_NAME` from the repo's folder.
+
+The input data must be prepared in the required format as `input/SCENARIO_NAME/SCENARIO_NAME_input.xlsx`.
+
+# Commands
+With pixi, run these from the repo's folder (`pixi task list` shows them too):
+
+| Command | What it does |
+|---|---|
+| `pixi run demo` | Writes the toy scenario and solves it |
+| `pixi run model S1` | Runs scenario S1 from the Excel input to the results |
+| `pixi run prepare S1` | Only converts the Excel input to csv files and checks it |
+| `pixi run solve S1` | Builds and solves the model from the prepared csv files |
+| `pixi run record S1` | Saves the results of the last run as baseline |
+| `pixi run compare S1` | Compares the last run with the baseline |
+| `pixi run test` | Runs the tests |
+
+Further arguments go to the command, e.g. `pixi run compare S1 --strict`. All tasks that solve the model with the default
+config need a full Gurobi licence. `gurobipy` is pinned to 13.0.3 in `pixi.toml`, as a licence for Gurobi 13 does not
+work with Gurobi 14.
 
  <!-- stop parsing here on readthedocs -->
 
@@ -44,7 +65,7 @@ Each model run records the ITOM version in `output/<scenario>/run_info.yaml`.
 
 # Tests and regression baselines
 The tests run a small toy scenario ([tests/data/toy/](tests/data/toy/), a made-up steel system) through the whole
-workflow and compare the results with a recorded baseline. Install the environment and run them from the repo's folder:
+workflow and compare the results with a recorded baseline. Run them with `pixi run test`, or with conda from the repo's folder:
 
 ```bash
 mamba env create -f environment.yaml && mamba activate itom
@@ -56,7 +77,7 @@ The test of the default workflow (tinyomo and Gurobi) needs a full Gurobi licenc
 `python src/run.py -s demo`.
 
 Before changing the code, record a baseline of your own scenarios with the current version, then compare each run of
-the changed code with it:
+the changed code with it (with pixi: `pixi run model`, `record` and `compare`):
 
 ```bash
 python src/run.py -s SCENARIO                          # with the code version you trust

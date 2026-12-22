@@ -4,6 +4,12 @@ input/*
 output/*
 !output/demo/
 
+# Files of the demo run (pixi run demo)
+input/demo/*
+!input/demo/.gitkeep
+output/demo/*
+!output/demo/.gitkeep
+
 # Configs folder except for default configuration files
 configs/*
 !configs/default_config.yaml
@@ -194,3 +200,6 @@ cython_debug/
 
 # Claude Code session log
 CLAUDE.md
+
+# pixi environments (installed from pixi.lock)
+.pixi/
