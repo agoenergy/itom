@@ -27,6 +27,13 @@ Changes that alter model results are listed under **Results change** in each ver
 
 - `run.py` finds the repository folder from its own location, so it runs from any working directory and in a
   repository folder with any name (before, the working directory had to end with `itom` or `itom/src`).
+- `run.py` deletes the result files of an earlier run (`output/<scenario>/<scenario>_*.csv`) before it solves the
+  scenario again. Copy results you want to keep to another folder first.
+
+### Fixed
+
+- Running a scenario again no longer stops with a `KeyError` in post-processing when the output folder holds the
+  results of an earlier run.
 
 ## [1.0.0] - 2026-12-17
 

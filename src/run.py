@@ -99,6 +99,15 @@ output_path = os.path.join(repo_path, 'output', config['model_run_code'])
 print('ITOM version ' + __version__)
 write_run_info(output_path, repo_path, args.scope, config)
 
+# Delete the result files of an earlier run before a new solve: post-processing fails if they are still
+# there, and if this run fails they could be mistaken for its results.
+if args.scope in ['all', 'solve_lp', 'build_and_solve_lp']:
+    old_results = list(pathlib.Path(output_path).glob(glob.escape(config['model_run_code']) + '_*.csv'))
+    for old_result in old_results:
+        old_result.unlink()
+    if old_results:
+        print('Deleted ' + str(len(old_results)) + ' result files of an earlier run.')
+
 # The model run needs to know if TransportCostInterReg is indexed by product. In the scopes 'all' and
 # 'prepare_input' this is determined after the input csv files are built (see below), in all other
 # scopes the csv files exist already.

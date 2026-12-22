@@ -86,7 +86,6 @@ def prepare_toy(scenario: str, overrides: dict | None = None) -> None:
     """
     write_toy_input(scenario)
     write_config(scenario, overrides)
-    # run.py fails in post-processing if the output folder has results of an earlier run
     shutil.rmtree(REPO_PATH / "output" / scenario, ignore_errors=True)
 
 

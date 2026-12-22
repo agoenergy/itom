@@ -67,7 +67,9 @@ python tools/regression_baseline.py compare SCENARIO   # exit code 1 if the obje
 ```
 
 A baseline holds the objective and the key results by year (capacity, new capacity and activity per technology,
-emissions, discounted costs per region). `baselines/` is ignored by git, so that results of scenarios with
+emissions, discounted costs per region). Each solve first deletes the scenario's old result files
+(`output/<scenario>/<scenario>_*.csv`), and `record` and `compare` stop with an error if a run left no results, so that
+old results are never compared by mistake. `baselines/` is ignored by git, so that results of scenarios with
 confidential data stay on your computer.
 
 # Contributions

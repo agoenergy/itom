@@ -15,7 +15,7 @@ writes with either framework (tinyomo or Pyomo). The baseline is saved to
 baselines/SCENARIO.json unless --baseline names another file.
 
 compare exits with code 1 if the objective differs by more than the relative tolerance
-(--rtol). Differences in the key results are always listed; as they can also come from
+(--rtol) or the run has no results. Differences in the key results are always listed; as they can also come from
 an alternative optimum with the same objective, they only fail the comparison with
 --strict.
 """
@@ -95,14 +95,27 @@ def summarise_run(output_path: Path, scenario: str) -> dict:
         "TotalCapacity|BF_BOF|2030". Values are in the model units
         (see configs/default_var_units.csv).
 
+    Raises
+    ------
+    FileNotFoundError
+        If the run wrote no objective, i.e. it failed or was not solved.
+
     Examples
     --------
     >>> summary = summarise_run(Path("output/demo"), "demo")  # doctest: +SKIP
     >>> summary["objective"]  # doctest: +SKIP
     1234567.8
     """
+    # Without the objective there is no solved run. Other variables may have no file, as
+    # tinyomo only writes variables with non-zero values.
+    objective_path = output_path / f"{scenario}_{OBJECTIVE_VARIABLE}.csv"
+    if not objective_path.is_file():
+        raise FileNotFoundError(
+            f"No results of {scenario}: {objective_path} is missing. "
+            "Check that the model run finished."
+        )
     costs = read_variable(output_path, scenario, OBJECTIVE_VARIABLE)
-    objective = float(costs.iloc[:, -1].sum()) if not costs.empty else 0.0
+    objective = float(costs.iloc[:, -1].sum())
 
     key_results = {}
     for variable, columns in KEY_RESULTS.items():
@@ -235,12 +248,18 @@ def main() -> None:
     baseline_path = args.baseline or REPO_PATH / "baselines" / f"{args.scenario}.json"
 
     if args.command == "record":
-        record(output_path, args.scenario, baseline_path)
+        try:
+            record(output_path, args.scenario, baseline_path)
+        except FileNotFoundError as error:
+            sys.exit(str(error))
         return
 
     with open(baseline_path) as f:
         baseline = json.load(f)
-    summary = summarise_run(output_path, args.scenario)
+    try:
+        summary = summarise_run(output_path, args.scenario)
+    except FileNotFoundError as error:
+        sys.exit(str(error))
     objective_equal, differences = compare(summary, baseline, rtol=args.rtol)
 
     change = (
