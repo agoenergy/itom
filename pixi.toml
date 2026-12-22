@@ -2,9 +2,9 @@
 #
 #   pixi task list          # the main commands
 #   pixi run demo           # installs on first use, then solves the toy scenario
-#   pixi run model S1       # run scenario S1
+#   pixi run model SCENARIO # run your scenario
 #
-# Arguments after the task name go to the command, e.g. pixi run compare S1 --strict.
+# Arguments after the task name go to the command, e.g. pixi run compare SCENARIO --strict.
 # Other commands run in the environment with pixi run, e.g.
 #   pixi run python tools/lp_equivalence.py A.lp B.lp
 # Python packages are pinned to exact versions; pixi.lock holds the exact version of
@@ -36,11 +36,11 @@ xlrd = "==1.2.0"
 
 [tasks]
 demo = { cmd = "python tools/toy_scenario.py demo && python src/run.py -s demo", description = "Write and solve the toy scenario" }
-model = { cmd = "python -u src/run.py -s", description = "Run a scenario from the Excel input to the results: pixi run model S1" }
-prepare = { cmd = "python -u src/run.py -c prepare_input -s", description = "Only convert and check the Excel input: pixi run prepare S1" }
-solve = { cmd = "python -u src/run.py -c build_and_solve_lp -s", description = "Build and solve from the prepared csv input: pixi run solve S1" }
-record = { cmd = "python tools/regression_baseline.py record", description = "Save the results of a run as baseline: pixi run record S1" }
-compare = { cmd = "python tools/regression_baseline.py compare", description = "Compare a run with its baseline: pixi run compare S1" }
+model = { cmd = "python -u src/run.py -s", description = "Run a scenario from the Excel input to the results: pixi run model SCENARIO" }
+prepare = { cmd = "python -u src/run.py -c prepare_input -s", description = "Only convert and check the Excel input: pixi run prepare SCENARIO" }
+solve = { cmd = "python -u src/run.py -c build_and_solve_lp -s", description = "Build and solve from the prepared csv input: pixi run solve SCENARIO" }
+record = { cmd = "python tools/regression_baseline.py record", description = "Save the results of a run as baseline: pixi run record SCENARIO" }
+compare = { cmd = "python tools/regression_baseline.py compare", description = "Compare a run with its baseline: pixi run compare SCENARIO" }
 
 # ------------------------------------ Tests ------------------------------------
 [feature.test.dependencies]
