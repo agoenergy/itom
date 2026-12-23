@@ -41,7 +41,7 @@ record = { cmd = "python tools/regression_baseline.py record", description = "Sa
 compare = { cmd = "python tools/regression_baseline.py compare", description = "Check the results against the reference" }
 
 # Steel model: only with the submodule itom-steel-io (see README). The tasks run in the environment of the submodule.
-steel-ui = { cmd = "pixi run --manifest-path itom-steel-io/pixi.toml ui", description = "Steel: edit scenarios and look at results" }
+steel-ui = { cmd = "pixi run --manifest-path itom-steel-io/pixi.toml web-app", description = "Steel: edit scenarios and look at results" }
 steel-input = { cmd = "pixi run --manifest-path itom-steel-io/pixi.toml generate", description = "Steel: create the model input of a scenario" }
 
 # ------------------------------------ Tests ------------------------------------
